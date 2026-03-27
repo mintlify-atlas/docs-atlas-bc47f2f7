@@ -1,0 +1,74 @@
+---
+title: 'Interactive mode'
+description: 'Use the text-based menu to guide you through setting up DNS redirection from your Roku device to Pi-hole.'
+---
+
+Interactive mode walks you through the entire setup process without requiring any command-line arguments. A text-based menu prompts you for each required value, validates your input, and starts intercepting DNS queries once you confirm the configuration.
+
+This mode is best when you are running the tool manually and want to verify each setting before starting.
+
+<Note>
+  You must run this tool with administrator or root privileges. On Linux and macOS, prefix the command with `sudo`. On Windows, open your terminal as Administrator.
+</Note>
+
+## Launch interactive mode
+
+```bash
+python roku_pihole.py
+```
+
+Running the script with no arguments enters interactive mode automatically.
+
+## Interactive flow
+
+<Steps>
+  <Step title="Enter your Roku device IP address">
+    The tool prompts you for the IP address of your Roku device on the local network. You can find this in **Settings > Network > About** on your Roku.
+
+    ```
+    Enter Roku IP address: 192.168.1.100
+    ```
+  </Step>
+
+  <Step title="Enter your Pi-hole server IP address">
+    Provide the IP address of your Pi-hole server. The default is `192.168.50.66`. Press Enter to accept the default, or type a different address.
+
+    ```
+    Enter Pi-hole IP address [192.168.50.66]: 192.168.1.2
+    ```
+  </Step>
+
+  <Step title="Enter your router IP address (optional)">
+    The tool attempts to auto-detect your router's IP address. If detection succeeds, the detected value is shown and you can accept it. If detection fails, you are prompted to enter the address manually.
+
+    ```
+    Router IP address (auto-detected) [192.168.1.1]: 
+    ```
+  </Step>
+
+  <Step title="Confirm configuration and start">
+    The tool displays a summary of the configuration and asks you to confirm before starting ARP spoofing and DNS interception.
+
+    ```
+    Roku:   192.168.1.100
+    Pi-hole: 192.168.1.2
+    Router: 192.168.1.1
+
+    Start redirection? [y/N]: y
+    ```
+  </Step>
+
+  <Step title="DNS interception runs">
+    After confirmation, the tool begins intercepting DNS queries from your Roku device and forwarding them to Pi-hole. Status messages are printed to the terminal as queries are processed. Press `Ctrl+C` to stop.
+  </Step>
+</Steps>
+
+## When to use interactive mode
+
+Use interactive mode when you:
+
+- Are running the tool for the first time and want guided setup
+- Need to verify IP addresses before starting interception
+- Are troubleshooting and want to adjust settings interactively
+
+If you need to run the tool automatically on a schedule or as part of a script, use [command-line mode](/usage/command-line-mode) instead.

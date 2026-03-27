@@ -1,0 +1,111 @@
+---
+title: 'Installation'
+description: 'Install Roku Pi-hole DNS Redirector on Windows, macOS, or Linux.'
+---
+
+## Prerequisites
+
+Before you install, make sure you have the following:
+
+- **Python 3.6 or later** — [python.org/downloads](https://www.python.org/downloads/)
+- **pip** — included with Python 3.4+; verify with `pip --version`
+- **Administrator or root privileges** — required to send ARP packets and capture network traffic
+- **A Roku device** connected to your local network
+- **A Pi-hole server** running on your local network
+
+<Warning>
+  You must run the script with administrator privileges on Windows (`Run as Administrator`) or root/sudo on macOS and Linux. Without elevated permissions, the tool cannot send ARP packets or capture DNS traffic.
+</Warning>
+
+## Install
+
+<Tabs>
+  <Tab title="Windows">
+    **Step 1: Install Npcap**
+
+    Scapy requires a packet capture driver on Windows. Download and install Npcap from [npcap.com](https://npcap.com/). During installation, enable the option **"Install Npcap in WinPcap API-compatible mode"**.
+
+    **Step 2: Clone the repository**
+
+    Open a Command Prompt or PowerShell window **as Administrator** and run:
+
+    ```bat
+    git clone https://github.com/maddog1110/pi-hole-on-roku-without-router-access.git
+    cd pi-hole-on-roku-without-router-access
+    ```
+
+    **Step 3: Install Python dependencies**
+
+    ```bat
+    pip install -r requirements.txt
+    ```
+
+    **Step 4: Verify the installation**
+
+    ```bat
+    python roku_pihole.py --help
+    ```
+  </Tab>
+  <Tab title="macOS">
+    **Step 1: Clone the repository**
+
+    ```bash
+    git clone https://github.com/maddog1110/pi-hole-on-roku-without-router-access.git
+    cd pi-hole-on-roku-without-router-access
+    ```
+
+    **Step 2: Install Python dependencies**
+
+    ```bash
+    pip install -r requirements.txt
+    ```
+
+    **Step 3: Verify the installation**
+
+    ```bash
+    sudo python roku_pihole.py --help
+    ```
+
+    <Note>
+      macOS may require `sudo` to access raw network sockets. You will be prompted for your password when running the script.
+    </Note>
+  </Tab>
+  <Tab title="Linux">
+    **Step 1: Clone the repository**
+
+    ```bash
+    git clone https://github.com/maddog1110/pi-hole-on-roku-without-router-access.git
+    cd pi-hole-on-roku-without-router-access
+    ```
+
+    **Step 2: Install Python dependencies**
+
+    ```bash
+    pip install -r requirements.txt
+    ```
+
+    **Step 3: Verify the installation**
+
+    ```bash
+    sudo python roku_pihole.py --help
+    ```
+
+    <Tip>
+      On Linux, you can grant the Python binary the `CAP_NET_RAW` and `CAP_NET_ADMIN` capabilities instead of running as root:
+
+      ```bash
+      sudo setcap cap_net_raw,cap_net_admin+eip $(which python3)
+      ```
+
+      This allows you to run `python roku_pihole.py` without `sudo`.
+    </Tip>
+  </Tab>
+</Tabs>
+
+## Dependencies
+
+The only runtime dependency is [Scapy](https://scapy.net/), a Python packet manipulation library. It is listed in `requirements.txt` and installed by `pip install -r requirements.txt`.
+
+| Dependency | Purpose |
+|---|---|
+| `scapy` | ARP spoofing and DNS packet capture/forwarding |

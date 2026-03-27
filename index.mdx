@@ -1,97 +1,52 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Roku Pi-hole DNS Redirector"
+description: "Block ads and trackers on your Roku device without needing router access — using ARP spoofing to redirect DNS to Pi-hole."
 ---
 
-## Setting up
+Block ads and trackers on your Roku device even when you can't change router settings. This Python tool uses ARP spoofing to intercept DNS queries from your Roku and forward them to your Pi-hole server — no router access required.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Install Python dependencies and platform-specific requirements like Npcap on Windows.
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Get up and running in under five minutes with a working ad-blocking setup.
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Command-line reference" icon="terminal" href="/reference/arguments">
+    Full reference for all CLI flags: `--roku`, `--pihole`, `--router`, and `--log-level`.
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="How it works" icon="network-wired" href="/how-it-works/arp-spoofing">
+    Understand the ARP spoofing and DNS interception techniques behind the tool.
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## Get started
 
-Everything you need to create world-class documentation.
+<Steps>
+  <Step title="Install dependencies">
+    Clone the repository and install Python packages. On Windows, also install Npcap.
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+    ```bash
+    git clone https://github.com/maddog1110/pi-hole-on-roku-without-router-access.git
+    cd pi-hole-on-roku-without-router-access
+    pip install -r requirements.txt
+    ```
+  </Step>
+  <Step title="Find your device IPs">
+    You need the IP address of your Roku device and your Pi-hole server. Both must be on the same local network. The tool can auto-detect your router IP.
+  </Step>
+  <Step title="Run the tool">
+    Launch interactively or pass arguments directly:
 
-## Need inspiration?
+    ```bash
+    python roku_pihole.py --roku 192.168.1.100 --pihole 192.168.1.2
+    ```
+  </Step>
+  <Step title="Enjoy ad-free Roku">
+    DNS queries from your Roku are now intercepted and filtered through Pi-hole. Ads and trackers are blocked automatically.
+  </Step>
+</Steps>
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<Note>
+  This tool requires administrator or root privileges to perform ARP spoofing. Run with `sudo` on macOS/Linux, or as Administrator on Windows.
+</Note>

@@ -1,0 +1,95 @@
+---
+title: 'Troubleshooting'
+description: 'Solutions to common issues encountered when running the Roku Pi-hole DNS Redirector.'
+---
+
+<Tip>
+  Run with `--log-level DEBUG` to get detailed output that makes most issues immediately visible:
+
+  ```bash
+  python roku_pihole.py --roku 192.168.1.100 --log-level DEBUG
+  ```
+</Tip>
+
+<AccordionGroup>
+  <Accordion title="MAC address to reach destination not found">
+    This error means Scapy cannot resolve the MAC address for your Roku device, which happens when the device is unreachable on the network.
+
+    **Steps to resolve:**
+
+    1. Confirm your Roku is powered on and displaying content or the home screen.
+    2. Confirm it is connected to the same Wi-Fi network as the machine running the tool.
+    3. Ping the Roku from your machine to verify basic connectivity:
+
+       ```bash
+       ping 192.168.1.100
+       ```
+
+    4. If the ping fails, check the IP address in your Roku's network settings under **Settings → Network → About**.
+  </Accordion>
+
+  <Accordion title="Permission errors">
+    ARP spoofing and raw packet capture require elevated privileges. If you see a permission denied error, you are not running the tool as an administrator.
+
+    **On macOS and Linux**, prefix the command with `sudo`:
+
+    ```bash
+    sudo python roku_pihole.py --roku 192.168.1.100
+    ```
+
+    **On Windows**, open a Command Prompt or PowerShell window as Administrator (right-click → **Run as administrator**), then run the script normally:
+
+    ```powershell
+    python roku_pihole.py --roku 192.168.1.100
+    ```
+  </Accordion>
+
+  <Accordion title="No DNS queries being intercepted">
+    The tool is running but not capturing any DNS traffic from the Roku.
+
+    **Steps to resolve:**
+
+    1. Double-check the IP address you passed to `--roku`. Confirm it matches what is shown in your Roku's network settings.
+    2. Verify the router IP. If auto-detection is picking the wrong gateway, pass the correct address explicitly with `--router`.
+    3. Make sure you are on the same subnet as your Roku. The ARP spoofing technique does not work across different network segments.
+    4. Trigger network activity on the Roku by opening a streaming app (Netflix, YouTube, etc.) so that DNS queries are actively being made.
+    5. Run with `--log-level DEBUG` to confirm that ARP packets are being sent and that Scapy is sniffing on the correct interface.
+  </Accordion>
+
+  <Accordion title="DNS queries intercepted but ads still showing">
+    The tool is capturing DNS traffic but ads are not being blocked on the Roku.
+
+    **Steps to resolve:**
+
+    1. Confirm your Pi-hole is running. Open the Pi-hole admin panel (typically at `http://<pihole-ip>/admin`) and check that the service is active.
+    2. Verify the IP you passed to `--pihole` matches your Pi-hole's actual address.
+    3. In the Pi-hole admin panel, navigate to **Query Log** and check whether queries from your Roku's IP are appearing. If they are not, the forwarding step is not working.
+    4. Check that Pi-hole's blocklists are up to date under **Tools → Update Gravity**.
+  </Accordion>
+
+  <Accordion title="Tool exits immediately after starting">
+    The script starts and then stops without doing anything, often accompanied by an import error or version error.
+
+    **Steps to resolve:**
+
+    1. Confirm you are running Python 3.6 or later:
+
+       ```bash
+       python --version
+       ```
+
+    2. Confirm Scapy is installed:
+
+       ```bash
+       pip show scapy
+       ```
+
+       If it is not installed, run:
+
+       ```bash
+       pip install -r requirements.txt
+       ```
+
+    3. On Windows, verify that Npcap is installed from [npcap.com](https://npcap.com/). Scapy requires Npcap on Windows to capture and inject packets.
+  </Accordion>
+</AccordionGroup>

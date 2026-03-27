@@ -1,0 +1,64 @@
+---
+title: 'Arguments'
+description: 'Complete reference for all CLI arguments accepted by roku_pihole.py.'
+---
+
+## Usage
+
+```bash
+python roku_pihole.py [OPTIONS]
+```
+
+All arguments are optional except `--roku`. If you run the script without any arguments, it launches the interactive text-based interface instead.
+
+<Note>
+  For examples of how to use these arguments in practice, see [Command-line mode](/usage/command-line-mode).
+</Note>
+
+## Arguments
+
+<ParamField path="--roku" type="string" required>
+  IP address of the Roku device you want to redirect DNS queries from. You must provide this argument to run in command-line mode.
+
+  ```bash
+  python roku_pihole.py --roku 192.168.1.100
+  ```
+</ParamField>
+
+<ParamField path="--router" type="string">
+  IP address of your router. If you omit this argument, the tool attempts to auto-detect the default gateway on your network. Provide it explicitly if auto-detection fails or produces the wrong result.
+
+  ```bash
+  python roku_pihole.py --roku 192.168.1.100 --router 192.168.1.1
+  ```
+</ParamField>
+
+<ParamField path="--pihole" type="string" default="192.168.50.66">
+  IP address of your Pi-hole server. DNS queries intercepted from the Roku device are forwarded to this address. Defaults to `192.168.50.66` if not specified.
+
+  ```bash
+  python roku_pihole.py --roku 192.168.1.100 --pihole 192.168.1.2
+  ```
+</ParamField>
+
+<ParamField path="--log-level" type="string">
+  Logging verbosity level. Accepted values are `DEBUG`, `INFO`, `WARNING`, `ERROR`, and `CRITICAL`. Use `DEBUG` to see detailed output when diagnosing issues.
+
+  ```bash
+  python roku_pihole.py --roku 192.168.1.100 --log-level DEBUG
+  ```
+</ParamField>
+
+## Complete example
+
+The following command specifies all four arguments explicitly:
+
+```bash
+python roku_pihole.py \
+  --roku 192.168.1.100 \
+  --router 192.168.1.1 \
+  --pihole 192.168.1.2 \
+  --log-level INFO
+```
+
+This intercepts DNS queries from the Roku at `192.168.1.100`, spoofing ARP between it and the router at `192.168.1.1`, and forwards all DNS queries to the Pi-hole at `192.168.1.2`.

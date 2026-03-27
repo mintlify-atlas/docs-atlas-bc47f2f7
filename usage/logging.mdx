@@ -1,0 +1,54 @@
+---
+title: 'Logging'
+description: 'Control how much output roku_pihole.py produces using the --log-level argument.'
+---
+
+The tool uses Python's standard logging system with five verbosity levels. You set the level with the `--log-level` argument. Only messages at or above the chosen level are printed.
+
+## Set the log level
+
+```bash
+python roku_pihole.py --roku 192.168.1.100 --pihole 192.168.1.2 --log-level DEBUG
+```
+
+The `--log-level` argument works in both [command-line mode](/usage/command-line-mode) and [interactive mode](/usage/interactive-mode).
+
+## Log levels
+
+| Level | When to use |
+|-------|-------------|
+| `DEBUG` | Troubleshooting. Shows detailed network activity, ARP packet contents, individual DNS queries intercepted and forwarded, and internal state changes. |
+| `INFO` | Normal monitoring. Shows each major operation: interception started, DNS query received, query forwarded to Pi-hole, response returned to Roku. |
+| `WARNING` | Quiet operation with alerts. Shows recoverable issues such as a failed auto-detection of the router IP or an unexpected packet format. |
+| `ERROR` | Errors only. Shows failures that affect functionality, such as being unable to send a packet or losing connectivity to Pi-hole. |
+| `CRITICAL` | Fatal errors only. Shows conditions that cause the tool to exit, such as a permissions failure or an unrecoverable network error. |
+
+## Examples
+
+<CodeGroup>
+
+```bash DEBUG — most verbose
+python roku_pihole.py --roku 192.168.1.100 --pihole 192.168.1.2 --log-level DEBUG
+```
+
+```bash INFO — operational output
+python roku_pihole.py --roku 192.168.1.100 --pihole 192.168.1.2 --log-level INFO
+```
+
+```bash WARNING — issues only
+python roku_pihole.py --roku 192.168.1.100 --pihole 192.168.1.2 --log-level WARNING
+```
+
+```bash ERROR — failures only
+python roku_pihole.py --roku 192.168.1.100 --pihole 192.168.1.2 --log-level ERROR
+```
+
+```bash CRITICAL — fatal errors only
+python roku_pihole.py --roku 192.168.1.100 --pihole 192.168.1.2 --log-level CRITICAL
+```
+
+</CodeGroup>
+
+<Tip>
+  If DNS queries are not being intercepted or Pi-hole does not appear to be receiving traffic from your Roku, run with `--log-level DEBUG` first. The debug output shows each ARP packet sent, each DNS query captured, and each forwarded request — making it straightforward to identify where the flow breaks down.
+</Tip>

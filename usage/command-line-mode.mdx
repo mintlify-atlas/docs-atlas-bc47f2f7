@@ -1,0 +1,62 @@
+---
+title: 'Command-line mode'
+description: 'Pass arguments directly to roku_pihole.py to automate DNS redirection for scripting, cron jobs, and startup services.'
+---
+
+Command-line mode lets you provide all configuration values as arguments when launching the tool. No prompts appear — the tool starts intercepting DNS queries immediately. This makes it suitable for automation, startup scripts, and scheduled tasks.
+
+## Full usage example
+
+```bash
+python roku_pihole.py --roku 192.168.1.100 --pihole 192.168.1.2 --router 192.168.1.1 --log-level INFO
+```
+
+## Arguments
+
+<ParamField path="--roku" type="string" required>
+  IP address of the Roku device to intercept DNS queries from.
+</ParamField>
+
+<ParamField path="--pihole" type="string" default="192.168.50.66">
+  IP address of the Pi-hole server to forward DNS queries to.
+</ParamField>
+
+<ParamField path="--router" type="string">
+  IP address of your router. If not provided, the tool attempts to auto-detect it. Specify this explicitly if auto-detection fails on your network.
+</ParamField>
+
+<ParamField path="--log-level" type="string">
+  Logging verbosity. Accepted values: `DEBUG`, `INFO`, `WARNING`, `ERROR`, `CRITICAL`. See [Logging](/usage/logging) for details.
+</ParamField>
+
+## Examples
+
+<CodeGroup>
+
+```bash Minimal
+python roku_pihole.py --roku 192.168.1.100 --pihole 192.168.1.2
+```
+
+```bash With router specified
+python roku_pihole.py --roku 192.168.1.100 --pihole 192.168.1.2 --router 192.168.1.1
+```
+
+```bash With debug logging
+python roku_pihole.py --roku 192.168.1.100 --pihole 192.168.1.2 --log-level DEBUG
+```
+
+</CodeGroup>
+
+<Tip>
+  You can add this command to a startup script or cron job so DNS redirection starts automatically when your machine boots. On Linux with systemd, create a service unit that runs the command as root. On macOS, use a `launchd` plist with `RunAtLoad` set to `true`.
+</Tip>
+
+## When to use command-line mode
+
+Use command-line mode when you:
+
+- Want to start interception without any interactive prompts
+- Are automating the tool in a cron job, systemd service, or startup script
+- Are running the tool over SSH and want a single command to configure and start it
+
+If you prefer a guided setup experience, use [interactive mode](/usage/interactive-mode) instead.

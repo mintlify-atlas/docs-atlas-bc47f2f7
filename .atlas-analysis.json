@@ -1,0 +1,44 @@
+{
+  "projectType": "cli-tool",
+  "projectName": "Roku Pi-hole DNS Redirector",
+  "projectDescription": "A Python CLI tool that uses ARP spoofing to intercept and redirect DNS queries from Roku devices to a Pi-hole server, enabling ad blocking without router access.",
+  "theme": "aspen",
+  "primaryColor": "#dcf4fc",
+  "lightColor": "#30154a",
+  "darkColor": "#a0c5d5",
+  "navigation": {
+    "groups": [
+      {
+        "group": "Get Started",
+        "pages": ["introduction", "installation", "quickstart"]
+      },
+      {
+        "group": "Usage",
+        "pages": ["usage/interactive-mode", "usage/command-line-mode", "usage/logging"]
+      },
+      {
+        "group": "How It Works",
+        "pages": ["how-it-works/arp-spoofing", "how-it-works/dns-redirection"]
+      },
+      {
+        "group": "Reference",
+        "pages": ["reference/arguments", "reference/troubleshooting", "reference/legal"]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "ARP spoofing to intercept Roku DNS queries without router access",
+    "Redirects DNS to Pi-hole for ad and tracker blocking",
+    "Interactive text-based menu interface",
+    "Command-line arguments for automation and scripting",
+    "Configurable logging levels (DEBUG through CRITICAL)",
+    "Cross-platform support: Windows, macOS, and Linux"
+  ],
+  "publicApiSurface": [
+    "python roku_pihole.py (interactive mode)",
+    "--roku <IP> (Roku device IP address)",
+    "--pihole <IP> (Pi-hole server IP address)",
+    "--router <IP> (router IP, auto-detected if omitted)",
+    "--log-level <LEVEL> (DEBUG | INFO | WARNING | ERROR | CRITICAL)"
+  ]
+}

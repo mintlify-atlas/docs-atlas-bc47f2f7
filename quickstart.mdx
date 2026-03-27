@@ -1,80 +1,75 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: 'Quickstart'
+description: 'Block ads on your Roku in 5 minutes using Pi-hole DNS redirection.'
 ---
 
-## Get started in three steps
+This guide gets you from a fresh install to working ad blocking on your Roku as quickly as possible. You need the tool installed before continuing — see [Installation](/installation) if you haven't done that yet.
 
-Get your documentation site running locally and make your first customization.
+<Steps>
+  <Step title="Find your Roku's IP address">
+    You need the local IP address of your Roku device.
 
-### Step 1: Set up your local environment
+    On the Roku itself, go to **Settings > Network > About**. The IP address is listed there.
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+    Alternatively, use a network scanner such as `nmap`:
 
-### Step 2: Deploy your changes
+    ```bash
+    nmap -sn 192.168.1.0/24
+    ```
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    Roku devices often appear with a hostname like `roku` or a Roku Inc. MAC address prefix.
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+    Note the IP address — for example, `192.168.1.100`.
+  </Step>
+  <Step title="Find your Pi-hole's IP address">
+    Log into your Pi-hole's web interface. The IP address is shown at the top of the dashboard, or you can find it on the machine running Pi-hole:
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    ```bash
+    hostname -I
+    ```
 
-### Step 3: Go live
+    Note the IP address — for example, `192.168.1.2`.
+  </Step>
+  <Step title="Run the redirector">
+    From the repository directory, run the script with your Roku and Pi-hole IP addresses:
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+    ```bash
+    python roku_pihole.py --roku 192.168.1.100 --pihole 192.168.1.2
+    ```
 
-## Next steps
+    On macOS and Linux, you may need to prefix with `sudo`:
 
-Now that you have your docs running, explore these key features:
+    ```bash
+    sudo python roku_pihole.py --roku 192.168.1.100 --pihole 192.168.1.2
+    ```
 
-<CardGroup cols={2}>
+    On Windows, run your terminal as Administrator before executing the command.
 
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
+    You should see log output indicating that ARP spoofing has started and DNS queries are being intercepted.
+  </Step>
+  <Step title="Verify it's working">
+    Open the Roku and navigate to an ad-supported channel such as The Roku Channel or Peacock. Play any content and watch for ads — they should fail to load or be replaced with brief pauses.
 
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
+    You can also check your Pi-hole's query log at `http://<pihole-ip>/admin`. You should see DNS queries appearing from your Roku's IP address.
 
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
+    To get more detailed output from the script, add `--log-level DEBUG`:
 
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
-</CardGroup>
+    ```bash
+    python roku_pihole.py --roku 192.168.1.100 --pihole 192.168.1.2 --log-level DEBUG
+    ```
+  </Step>
+</Steps>
 
 <Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
+  If you prefer a guided setup instead of typing flags manually, run the script with no arguments to enter interactive mode:
+
+  ```bash
+  python roku_pihole.py
+  ```
+
+  The interactive menu will walk you through entering your Roku and Pi-hole addresses.
 </Note>
+
+<Tip>
+  The `--router` flag lets you specify your router's IP address manually if auto-detection fails. See [CLI arguments](/reference/arguments) for the full list of available flags.
+</Tip>
